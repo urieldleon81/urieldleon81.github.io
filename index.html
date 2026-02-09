@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine?</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        overflow: hidden;
+    }
+
+    /* HEARTS */
+    .heart {
+        position: fixed;
+        font-size: 24px;
+        color: #ff4d88;
+        animation: fall linear forwards;
+        pointer-events: none;
+    }
+
+    @keyframes fall {
+        from { transform: translateY(-50px); opacity: 1; }
+        to { transform: translateY(110vh); opacity: 0; }
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        text-align: center;
+        width: 90%;
+        max-width: 420px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        z-index: 2;
+    }
+
+    img {
+        width: 100%;
+        max-width: 260px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 15px;
+        margin: 10px auto;
+    }
+
+    h1 {
+        color: #ff4d88;
+        margin: 15px 0;
+    }
+
+    .textbox {
+        width: 90%;
+        padding: 10px;
+        border-radius: 10px;
+        border: 2px solid #ff99bb;
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 170px;
+    }
+
+    button {
+        border: none;
+        padding: 12px 24px;
+        border-radius: 25px;
+        font-size: 20px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background: #ff4d88;
+        color: white;
+    }
+
+    #noBtn {
+        background: #ddd;
+    }
+
+    /* YES SCREEN */
+    .yes-screen {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        z-index: 2;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        max-width: 500px;
+    }
+
+    .center-text {
+        grid-column: span 2;
+        font-size: 28px;
+        color: #ff4d88;
+        font-weight: bold;
+    }
+	
+	.free {
+    position: absolute;
+    width: 400px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+	}
+	
+	.pic {
+	position: absolute;
+	width: 900px;
+	height: 200px;
+	object-fit: cover;
+	border-radius: 15px;
+	}
+</style>
+</head>
+<body>
+
+<!-- ASK SCREEN -->
+<div class="card" id="askCard">
+
+    <!-- TOP GIF -->
+    <img src="GIFS\gif1.gif" alt="GIF">
+	
+
+    <h1>Ella, will you be my Valentine? 💖</h1>
+
+    <!-- TEXT BOX -->
+    <h2> Pag pinindot mo yung no wag nalang talaga </h2>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="yesClicked()">Yes</button>
+        <button id="noBtn" onclick="growYes()">No</button>
+		
+    </div>
+</div>
+
+<!-- YES SCREEN -->
+<div class="yes-screen" id="yesScreen" style="position:relative; width:100vw; height:100vh;">
+
+    <div class="center-text" style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%);">
+         <h5>Hello Ella!! Thank you so much for saying yes!!! You made me the happiest man on the world right now! just a short message:
+		 I just want to thank you for accepting me in your life-- I also want to thank God for making the two of us meet. Parang ang bilis ng panahon noh?
+		 2 months palang since we first interacted and look how far we've come! In that two months; we made memories, special things, and hindi mawawala
+		 ang tampuhan HAHAHAHAHA. Anyways, ever since I met you, I really did my best to change and be the best for you; you've motivated me so much
+		 hindi lang sa academics, pati sa attitude ko and sa mga pinaggagagawa ko. I really thank you for that. I'm sorry sa mga mistakes na nagawa ko
+		 and I promise that I will never do that again. Gusto ko mapatunayan sayo na nagbago na ako at patuloy na magbabago. Alam ko na we are just kids at 
+		 marami pa tayong pagsubok na pagdadaanan but I know that we have a future together and I look forward to my future with you in my life.I want to
+		 experience things with you by my side! Maliit man na bagay or mga bagay na pinapangarap natin. I Love you so much, Ella. Always remember that whatever
+		 happens, I will forever choose you. Mahal kita noon, mahal kita ngayon, at mahal kita sa lahat ng panahon. Again, Thank you so much💕</h5>
+    </div>
+	<p id="customMessage" style="
+    font-size:18px;
+    color:#ff4d88;
+    margin:10px 0 20px;
+    max-width:400px;
+">
+</p>
+
+    <!-- GIFS -->
+    <img src="GIFS\images (2).png" class="free" style="bottom:80%; right:44%;">
+    <img src="GIFS\ffa93145f103af7fc05377eda992e40e.gif" class="free" style="bottom:30%; right:85%;">
+    <img src="GIFS\52a1c04ccbb5761925b1f6d8e96bc468.gif" class="free" style="bottom:30%; left:85%;">
+
+    <!-- PICTURES -->
+    <img src="PICS\IMG_20260202_192433_482.jpg" class="free" style="left:10%;bottom:65%">
+    <img src="PICS\IMG_20260202_191921_678.jpg" class="free" style="bottom:65%; right:10%;">
+    <img src="PICS\IMG_20260202_191312_393.jpg" class="pic" style="top:80%; right:44%;">
+
+</div>
+
+<script>
+let yesScale = 1;
+
+// NO BUTTON MAKES YES GROW
+function growYes() {
+    yesScale += 0.4;
+    const yesBtn = document.getElementById("yesBtn");
+    yesBtn.style.transform = `scale(${yesScale})`;
+
+    if (yesScale > 6) {
+        yesBtn.style.position = "fixed";
+        yesBtn.style.top = "0";
+        yesBtn.style.left = "0";
+        yesBtn.style.width = "200vw";
+        yesBtn.style.height = "200vh";
+        yesBtn.style.fontSize = "80px";
+        yesBtn.innerText = "YES 💖";
+    }
+}
+
+// YES CLICKED
+function yesClicked() {
+    document.getElementById("askCard").style.display = "none";
+    document.getElementById("yesScreen").style.display = "flex";
+    heartExplosion();
+}
+
+// HEART RAIN EXPLOSION
+function heartExplosion() {
+    for (let i = 0; i < 80; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (2 + Math.random() * 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+    }
+}
+</script>
+
+</body>
+</html>
